@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="autotests.action.DuckPropertiesTest" time="0.0" tests="2" errors="0" skipped="0" failures="1">
-    <testcase name="DuckPropertiesTest.shouldReturnEmptyJsonForEvenWoodDuck" classname="autotests.action.DuckPropertiesTest" time="0.0"/>
-    <testcase name="DuckPropertiesTest.shouldReturnPropertiesForOddRubberDuck" classname="autotests.action.DuckPropertiesTest" time="0.0">
+<testsuite name="autotests.tests.DuckPropertiesTest" time="0.0" tests="2" errors="0" skipped="0" failures="1">
+    <testcase name="DuckPropertiesTest.shouldReturnEmptyJsonForEvenWoodDuck" classname="autotests.tests.DuckPropertiesTest" time="0.0"/>
+    <testcase name="DuckPropertiesTest.shouldReturnPropertiesForOddRubberDuck" classname="autotests.tests.DuckPropertiesTest" time="0.0">
       <failure type="com.consol.citrus.exceptions.ValidationException" message="Validation failed: Values not equal for element &apos;$.height&apos;, expected &apos;0.5&apos; but was &apos;50.0&apos;">
         <![CDATA[
         com.consol.citrus.exceptions.ValidationException: Validation failed: Values not equal for element '$.height', expected '0.5' but was '50.0'
@@ -15,8 +15,8 @@
 	at com.consol.citrus.DefaultTestCase.executeAction(DefaultTestCase.java:136)
 	at com.consol.citrus.DefaultTestCaseRunner.run(DefaultTestCaseRunner.java:125)
 	at com.consol.citrus.TestActionRunner.$(TestActionRunner.java:35)
-	at autotests.common.BaseTest.validateJsonPathResponse(BaseTest.java:163)
-	at autotests.action.DuckPropertiesTest.shouldReturnPropertiesForOddRubberDuck(DuckPropertiesTest.java:19)
+	at autotests.BaseTest.validateJsonPathResponse(BaseTest.java:163)
+	at autotests.tests.DuckPropertiesTest.shouldReturnPropertiesForOddRubberDuck(DuckPropertiesTest.java:19)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)

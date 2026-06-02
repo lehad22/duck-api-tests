@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="autotests.action.DuckSwimTest" time="0.0" tests="1" errors="0" skipped="0" failures="1">
-    <testcase name="DuckSwimTest.shouldSwimForExistingId" classname="autotests.action.DuckSwimTest" time="0.0">
+<testsuite name="autotests.tests.DuckSwimTest" time="0.0" tests="1" errors="0" skipped="0" failures="1">
+    <testcase name="DuckSwimTest.shouldSwimForExistingId" classname="autotests.tests.DuckSwimTest" time="0.0">
       <failure type="com.consol.citrus.exceptions.ValidationException" message="Validation failed: Values not equal for header element &apos;citrus_http_reason_phrase&apos;, expected &apos;OK&apos; but was &apos;NOT_FOUND&apos;">
         <![CDATA[
         com.consol.citrus.exceptions.ValidationException: Validation failed: Values not equal for header element 'citrus_http_reason_phrase', expected 'OK' but was 'NOT_FOUND'
@@ -14,8 +14,8 @@
 	at com.consol.citrus.DefaultTestCase.executeAction(DefaultTestCase.java:136)
 	at com.consol.citrus.DefaultTestCaseRunner.run(DefaultTestCaseRunner.java:125)
 	at com.consol.citrus.TestActionRunner.$(TestActionRunner.java:35)
-	at autotests.common.BaseTest.validateMessageResponse(BaseTest.java:127)
-	at autotests.action.DuckSwimTest.shouldSwimForExistingId(DuckSwimTest.java:19)
+	at autotests.BaseTest.validateMessageResponse(BaseTest.java:127)
+	at autotests.tests.DuckSwimTest.shouldSwimForExistingId(DuckSwimTest.java:19)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)

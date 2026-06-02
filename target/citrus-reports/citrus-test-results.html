@@ -116,10 +116,10 @@
             <h1>Tests results (2 Tests)</h1>
             <table id="test-results">
                 <tbody>
-                    <tr class="failure" onmouseover="showTooltip('DuckQuackTest.shouldQuackForEvenIdInfo', event);" onmouseout="hideTooltip();">
-    <th>DuckQuackTest.shouldQuackForEvenId
-        <span class="tooltip" id="DuckQuackTest.shouldQuackForEvenIdInfo">
-        <b><i>DuckQuackTest.shouldQuackForEvenId</i></b><br/>
+                    <tr class="failure" onmouseover="showTooltip('DuckUpdateTest.shouldUpdateColorAndHeightInfo', event);" onmouseout="hideTooltip();">
+    <th>DuckUpdateTest.shouldUpdateColorAndHeight
+        <span class="tooltip" id="DuckUpdateTest.shouldUpdateColorAndHeightInfo">
+        <b><i>DuckUpdateTest.shouldUpdateColorAndHeight</i></b><br/>
         <b>Author:</b> <br/>
         <b>Status:</b> DRAFT<br/>
         <b>Creation Date:</b> <br/>
@@ -130,7 +130,7 @@
     </th>
     <td>FAILURE</td>
 </tr>
-<tr><td colspan="2"><div class="error-detail"><pre>com.consol.citrus.exceptions.ValidationException: Validation failed: Values not equal for element '$.sound', expected 'quack-quack, quack-quack, quack-quack' but was 'moo-moo-moo, moo-moo-moo'
+<tr><td colspan="2"><div class="error-detail"><pre>com.consol.citrus.exceptions.ValidationException: Validation failed: Values not equal for element '$.height', expected '0.09' but was '9.0'
  
 	 at com.consol.citrus.validation.ValidationUtils.validateValues(ValidationUtils.java:150)
 	 at com.consol.citrus.validation.json.JsonPathMessageValidator.validateMessage(JsonPathMessageValidator.java:76)
@@ -142,8 +142,8 @@
 	 at com.consol.citrus.DefaultTestCase.executeAction(DefaultTestCase.java:136)
 	 at com.consol.citrus.DefaultTestCaseRunner.run(DefaultTestCaseRunner.java:125)
 	 at com.consol.citrus.TestActionRunner.$(TestActionRunner.java:35)
-	 at autotests.common.BaseTest.validateSoundResponse(BaseTest.java:139)
-	 at autotests.action.DuckQuackTest.shouldQuackForEvenId(DuckQuackTest.java:28)
+	 at autotests.clients.DuckActionsClient.validateJsonPathResponse(DuckActionsClient.java:166)
+	 at autotests.tests.DuckUpdateTest.shouldUpdateColorAndHeight(DuckUpdateTest.java:20)
 	 at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	 at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
 	 at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
@@ -198,10 +198,10 @@
 	 at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:113)
 	 at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:65)
 	 at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
-	 at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)</pre></div></td></tr><tr class="failure" onmouseover="showTooltip('DuckQuackTest.shouldQuackForOddIdInfo', event);" onmouseout="hideTooltip();">
-    <th>DuckQuackTest.shouldQuackForOddId
-        <span class="tooltip" id="DuckQuackTest.shouldQuackForOddIdInfo">
-        <b><i>DuckQuackTest.shouldQuackForOddId</i></b><br/>
+	 at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)</pre></div></td></tr><tr class="failure" onmouseover="showTooltip('DuckUpdateTest.shouldUpdateColorAndSoundInfo', event);" onmouseout="hideTooltip();">
+    <th>DuckUpdateTest.shouldUpdateColorAndSound
+        <span class="tooltip" id="DuckUpdateTest.shouldUpdateColorAndSoundInfo">
+        <b><i>DuckUpdateTest.shouldUpdateColorAndSound</i></b><br/>
         <b>Author:</b> <br/>
         <b>Status:</b> DRAFT<br/>
         <b>Creation Date:</b> <br/>
@@ -212,7 +212,7 @@
     </th>
     <td>FAILURE</td>
 </tr>
-<tr><td colspan="2"><div class="error-detail"><pre>com.consol.citrus.exceptions.ValidationException: Validation failed: Values not equal for element '$.sound', expected 'quack-quack, quack-quack, quack-quack' but was 'quack-quack-quack, quack-quack-quack'
+<tr><td colspan="2"><div class="error-detail"><pre>com.consol.citrus.exceptions.ValidationException: Validation failed: Values not equal for element '$.height', expected '0.05' but was '5.0'
  
 	 at com.consol.citrus.validation.ValidationUtils.validateValues(ValidationUtils.java:150)
 	 at com.consol.citrus.validation.json.JsonPathMessageValidator.validateMessage(JsonPathMessageValidator.java:76)
@@ -224,8 +224,8 @@
 	 at com.consol.citrus.DefaultTestCase.executeAction(DefaultTestCase.java:136)
 	 at com.consol.citrus.DefaultTestCaseRunner.run(DefaultTestCaseRunner.java:125)
 	 at com.consol.citrus.TestActionRunner.$(TestActionRunner.java:35)
-	 at autotests.common.BaseTest.validateSoundResponse(BaseTest.java:139)
-	 at autotests.action.DuckQuackTest.shouldQuackForOddId(DuckQuackTest.java:19)
+	 at autotests.clients.DuckActionsClient.validateJsonPathResponse(DuckActionsClient.java:166)
+	 at autotests.tests.DuckUpdateTest.shouldUpdateColorAndSound(DuckUpdateTest.java:38)
 	 at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	 at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
 	 at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)

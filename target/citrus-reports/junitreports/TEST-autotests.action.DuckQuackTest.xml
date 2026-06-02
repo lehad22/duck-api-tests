@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="autotests.action.DuckQuackTest" time="0.0" tests="2" errors="0" skipped="0" failures="2">
-    <testcase name="DuckQuackTest.shouldQuackForEvenId" classname="autotests.action.DuckQuackTest" time="0.0">
+<testsuite name="autotests.tests.DuckQuackTest" time="0.0" tests="2" errors="0" skipped="0" failures="2">
+    <testcase name="DuckQuackTest.shouldQuackForEvenId" classname="autotests.tests.DuckQuackTest" time="0.0">
       <failure type="com.consol.citrus.exceptions.ValidationException" message="Validation failed: Values not equal for element &apos;$.sound&apos;, expected &apos;quack-quack, quack-quack, quack-quack&apos; but was &apos;moo-moo-moo, moo-moo-moo&apos;">
         <![CDATA[
         com.consol.citrus.exceptions.ValidationException: Validation failed: Values not equal for element '$.sound', expected 'quack-quack, quack-quack, quack-quack' but was 'moo-moo-moo, moo-moo-moo'
@@ -14,8 +14,8 @@
 	at com.consol.citrus.DefaultTestCase.executeAction(DefaultTestCase.java:136)
 	at com.consol.citrus.DefaultTestCaseRunner.run(DefaultTestCaseRunner.java:125)
 	at com.consol.citrus.TestActionRunner.$(TestActionRunner.java:35)
-	at autotests.common.BaseTest.validateSoundResponse(BaseTest.java:139)
-	at autotests.action.DuckQuackTest.shouldQuackForEvenId(DuckQuackTest.java:28)
+	at autotests.BaseTest.validateSoundResponse(BaseTest.java:139)
+	at autotests.tests.DuckQuackTest.shouldQuackForEvenId(DuckQuackTest.java:28)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
@@ -79,7 +79,7 @@ Caused by: java.lang.IllegalArgumentException: Values not equal for element '$.s
         ]]>
       </failure>
     </testcase>
-    <testcase name="DuckQuackTest.shouldQuackForOddId" classname="autotests.action.DuckQuackTest" time="0.0">
+    <testcase name="DuckQuackTest.shouldQuackForOddId" classname="autotests.tests.DuckQuackTest" time="0.0">
       <failure type="com.consol.citrus.exceptions.ValidationException" message="Validation failed: Values not equal for element &apos;$.sound&apos;, expected &apos;quack-quack, quack-quack, quack-quack&apos; but was &apos;quack-quack-quack, quack-quack-quack&apos;">
         <![CDATA[
         com.consol.citrus.exceptions.ValidationException: Validation failed: Values not equal for element '$.sound', expected 'quack-quack, quack-quack, quack-quack' but was 'quack-quack-quack, quack-quack-quack'
@@ -93,8 +93,8 @@ Caused by: java.lang.IllegalArgumentException: Values not equal for element '$.s
 	at com.consol.citrus.DefaultTestCase.executeAction(DefaultTestCase.java:136)
 	at com.consol.citrus.DefaultTestCaseRunner.run(DefaultTestCaseRunner.java:125)
 	at com.consol.citrus.TestActionRunner.$(TestActionRunner.java:35)
-	at autotests.common.BaseTest.validateSoundResponse(BaseTest.java:139)
-	at autotests.action.DuckQuackTest.shouldQuackForOddId(DuckQuackTest.java:19)
+	at autotests.BaseTest.validateSoundResponse(BaseTest.java:139)
+	at autotests.tests.DuckQuackTest.shouldQuackForOddId(DuckQuackTest.java:19)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)

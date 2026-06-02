@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="autotests.crud.DuckUpdateTest" time="0.0" tests="2" errors="0" skipped="0" failures="2">
-    <testcase name="DuckUpdateTest.shouldUpdateColorAndHeight" classname="autotests.crud.DuckUpdateTest" time="0.0">
+<testsuite name="autotests.tests.DuckUpdateTest" time="0.0" tests="2" errors="0" skipped="0" failures="2">
+    <testcase name="DuckUpdateTest.shouldUpdateColorAndHeight" classname="autotests.tests.DuckUpdateTest" time="0.0">
       <failure type="com.consol.citrus.exceptions.ValidationException" message="Validation failed: Values not equal for header element &apos;citrus_http_reason_phrase&apos;, expected &apos;OK&apos; but was &apos;METHOD_NOT_ALLOWED&apos;">
-        <![CDATA[
+          <![CDATA[
         com.consol.citrus.exceptions.ValidationException: Validation failed: Values not equal for header element 'citrus_http_reason_phrase', expected 'OK' but was 'METHOD_NOT_ALLOWED'
 	at com.consol.citrus.validation.DefaultHeaderValidator.validateHeader(DefaultHeaderValidator.java:79)
 	at com.consol.citrus.validation.DefaultMessageHeaderValidator.validateMessage(DefaultMessageHeaderValidator.java:101)
@@ -14,8 +14,8 @@
 	at com.consol.citrus.DefaultTestCase.executeAction(DefaultTestCase.java:136)
 	at com.consol.citrus.DefaultTestCaseRunner.run(DefaultTestCaseRunner.java:125)
 	at com.consol.citrus.TestActionRunner.$(TestActionRunner.java:35)
-	at autotests.common.BaseTest.validateJsonPathResponse(BaseTest.java:163)
-	at autotests.crud.DuckUpdateTest.shouldUpdateColorAndHeight(DuckUpdateTest.java:22)
+	at autotests.BaseTest.validateJsonPathResponse(BaseTest.java:163)
+	at autotests.tests.DuckUpdateTest.shouldUpdateColorAndHeight(DuckUpdateTest.java:22)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
@@ -79,9 +79,9 @@ Caused by: java.lang.IllegalArgumentException: Values not equal for header eleme
         ]]>
       </failure>
     </testcase>
-    <testcase name="DuckUpdateTest.shouldUpdateColorAndSound" classname="autotests.crud.DuckUpdateTest" time="0.0">
+    <testcase name="DuckUpdateTest.shouldUpdateColorAndSound" classname="autotests.tests.DuckUpdateTest" time="0.0">
       <failure type="com.consol.citrus.exceptions.ValidationException" message="Validation failed: Values not equal for header element &apos;citrus_http_reason_phrase&apos;, expected &apos;OK&apos; but was &apos;METHOD_NOT_ALLOWED&apos;">
-        <![CDATA[
+          <![CDATA[
         com.consol.citrus.exceptions.ValidationException: Validation failed: Values not equal for header element 'citrus_http_reason_phrase', expected 'OK' but was 'METHOD_NOT_ALLOWED'
 	at com.consol.citrus.validation.DefaultHeaderValidator.validateHeader(DefaultHeaderValidator.java:79)
 	at com.consol.citrus.validation.DefaultMessageHeaderValidator.validateMessage(DefaultMessageHeaderValidator.java:101)
@@ -93,8 +93,8 @@ Caused by: java.lang.IllegalArgumentException: Values not equal for header eleme
 	at com.consol.citrus.DefaultTestCase.executeAction(DefaultTestCase.java:136)
 	at com.consol.citrus.DefaultTestCaseRunner.run(DefaultTestCaseRunner.java:125)
 	at com.consol.citrus.TestActionRunner.$(TestActionRunner.java:35)
-	at autotests.common.BaseTest.validateJsonPathResponse(BaseTest.java:163)
-	at autotests.crud.DuckUpdateTest.shouldUpdateColorAndSound(DuckUpdateTest.java:42)
+	at autotests.BaseTest.validateJsonPathResponse(BaseTest.java:163)
+	at autotests.tests.DuckUpdateTest.shouldUpdateColorAndSound(DuckUpdateTest.java:42)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
