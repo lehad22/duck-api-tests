@@ -1,22 +1,11 @@
 package autotests.clients;
 
-import autotests.BaseTest;
-import autotests.EndpointConfig;
+import autotests.payloads.DuckCreateRequest;
 import com.consol.citrus.TestCaseRunner;
-import com.consol.citrus.http.client.HttpClient;
-import com.consol.citrus.message.MessageType;
-import com.consol.citrus.validation.json.JsonPathMessageValidationContext;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.test.context.ContextConfiguration;
 import static com.consol.citrus.http.actions.HttpActionBuilder.http;
-import static com.consol.citrus.validation.json.JsonPathMessageValidationContext.Builder.jsonPath;
 
-@ContextConfiguration(classes = {EndpointConfig.class})
-public class DuckActionsClient extends BaseTest {
-    @Autowired
-    protected HttpClient duckService;
-    protected void createDuck(TestCaseRunner runner, String color, double height, String material, String sound, String wingsState) {
+public class DuckActionsClient extends DuckClient {
+    protected void createDuck(TestCaseRunner runner, DuckCreateRequest duck) {
         runner.$(
                 http()
                         .client(duckService)
@@ -25,11 +14,11 @@ public class DuckActionsClient extends BaseTest {
                         .message()
                         .contentType("application/json")
                         .body("{\n" +
-                                "  \"color\": \"" + color + "\",\n" +
-                                "  \"height\": " + height + ",\n" +
-                                "  \"material\": \"" + material + "\",\n" +
-                                "  \"sound\": \"" + sound + "\",\n" +
-                                "  \"wingsState\": \"" + wingsState + "\"\n" +
+                                "  \"color\": \"" + duck.color() + "\",\n" +
+                                "  \"height\": " + duck.height() + ",\n" +
+                                "  \"material\": \"" + duck.material() + "\",\n" +
+                                "  \"sound\": \"" + duck.sound() + "\",\n" +
+                                "  \"wingsState\": \"" + duck.wingsState() + "\"\n" +
                                 "}")
         );
     }
@@ -92,58 +81,6 @@ public class DuckActionsClient extends BaseTest {
                         .queryParam("material", material)
                         .queryParam("sound", sound)
                         .queryParam("wingsState", wingsState)
-        );
-    }
-    protected void getAllIds(TestCaseRunner runner) {
-        runner.$(
-                http()
-                        .client(duckService)
-                        .send()
-                        .get("/api/duck/getAllIds")
-        );
-    }
-    protected void validateMessageResponse(TestCaseRunner runner, HttpStatus status, String expectedMessage) {
-        runner.$(
-                http()
-                        .client(duckService)
-                        .receive()
-                        .response(status)
-                        .message()
-                        .type(MessageType.JSON)
-                        .validate(jsonPath().expression("$.message", expectedMessage))
-        );
-    }
-    protected void validateSoundResponse(TestCaseRunner runner, HttpStatus status, String expectedSound) {
-        runner.$(
-                http()
-                        .client(duckService)
-                        .receive()
-                        .response(status)
-                        .message()
-                        .type(MessageType.JSON)
-                        .validate(jsonPath().expression("$.sound", expectedSound))
-        );
-    }
-    protected void validateRawJsonResponse(TestCaseRunner runner, HttpStatus status, String body) {
-        runner.$(
-                http()
-                        .client(duckService)
-                        .receive()
-                        .response(status)
-                        .message()
-                        .type(MessageType.JSON)
-                        .body(body)
-        );
-    }
-    protected void validateJsonPathResponse(TestCaseRunner runner, HttpStatus status, JsonPathMessageValidationContext.Builder body) {
-        runner.$(
-                http()
-                        .client(duckService)
-                        .receive()
-                        .response(status)
-                        .message()
-                        .type(MessageType.JSON)
-                        .validate(body)
         );
     }
 }

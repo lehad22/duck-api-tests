@@ -1,6 +1,8 @@
 package autotests.tests;
 
 import autotests.clients.DuckActionsClient;
+import autotests.payloads.DuckCreateRequest;
+import autotests.payloads.MessageResponse;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
@@ -12,14 +14,22 @@ public class DuckSwimTest extends DuckActionsClient {
     @Test(description = "Проверка плавания для существующего id")
     @CitrusTest
     public void shouldSwimForExistingId(@Optional @CitrusResource TestCaseRunner runner) {
-        long duckId = createDuckAndReturnId("yellow", 0.05, "rubber", "quack", "ACTIVE");
+        DuckCreateRequest duck = new DuckCreateRequest()
+                .color("yellow")
+                .height(0.05)
+                .material("rubber")
+                .sound("quack")
+                .wingsState("ACTIVE");
+        long duckId = createDuckAndReturnId(duck);
         swim(runner, String.valueOf(duckId));
-        validateMessageResponse(runner, HttpStatus.OK, "I'm swimming");
+        MessageResponse expected = new MessageResponse().message("I'm swimming");
+        validateResponseFromPayload(runner, HttpStatus.OK, expected);
     }
     @Test(description = "Проверка плавания для несуществующего id")
     @CitrusTest
     public void shouldHandleNonExistingId(@Optional @CitrusResource TestCaseRunner runner) {
         swim(runner, "999999");
-        validateMessageResponse(runner, HttpStatus.OK, "I'm swimming");
+        MessageResponse expected = new MessageResponse().message("I'm swimming");
+        validateResponseFromPayload(runner, HttpStatus.OK, expected);
     }
 }

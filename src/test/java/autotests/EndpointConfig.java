@@ -9,6 +9,8 @@ import org.springframework.context.annotation.Configuration;
 public class EndpointConfig {
     @Bean
     public HttpClient duckService() {
-        return new HttpClientBuilder().requestUrl("http://localhost:2222").build();
+        return new HttpClientBuilder()
+                .requestUrl("http://localhost:2222")
+                .build();
     }
 }

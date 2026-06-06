@@ -1,7 +1,7 @@
 package autotests;
 
 import com.consol.citrus.testng.spring.TestNGCitrusSpringSupport;
-
+import autotests.payloads.DuckCreateRequest;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -11,15 +11,15 @@ import java.util.regex.Pattern;
 
 public abstract class BaseTest extends TestNGCitrusSpringSupport {
     protected static final String URL = "http://localhost:2222";
-    protected long createDuckAndReturnId(String color, double height, String material, String sound, String wingsState) {
+    protected long createDuckAndReturnId(DuckCreateRequest duck) {
         try {
             HttpClient client = HttpClient.newHttpClient();
             String json = "{"
-                    + "\"color\":\"" + color + "\","
-                    + "\"height\":" + height + ","
-                    + "\"material\":\"" + material + "\","
-                    + "\"sound\":\"" + sound + "\","
-                    + "\"wingsState\":\"" + wingsState + "\""
+                    + "\"color\":\"" + duck.color() + "\","
+                    + "\"height\":" + duck.height() + ","
+                    + "\"material\":\"" + duck.material() + "\","
+                    + "\"sound\":\"" + duck.sound() + "\","
+                    + "\"wingsState\":\"" + duck.wingsState() + "\""
                     + "}";
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(URL + "/api/duck/create"))
@@ -32,17 +32,16 @@ public abstract class BaseTest extends TestNGCitrusSpringSupport {
             throw new RuntimeException("Не удалось создать утку", e);
         }
     }
-
-    protected long createDuckWithParity(boolean needOdd, String color, double height, String material, String sound, String wingsState) {
+    protected long createDuckWithParity(boolean needOdd, DuckCreateRequest duck) {
         try {
             HttpClient client = HttpClient.newHttpClient();
             while (true) {
                 String json = "{"
-                        + "\"color\":\"" + color + "\","
-                        + "\"height\":" + height + ","
-                        + "\"material\":\"" + material + "\","
-                        + "\"sound\":\"" + sound + "\","
-                        + "\"wingsState\":\"" + wingsState + "\""
+                        + "\"color\":\"" + duck.color() + "\","
+                        + "\"height\":" + duck.height() + ","
+                        + "\"material\":\"" + duck.material() + "\","
+                        + "\"sound\":\"" + duck.sound() + "\","
+                        + "\"wingsState\":\"" + duck.wingsState() + "\""
                         + "}";
                 HttpRequest request = HttpRequest.newBuilder()
                         .uri(URI.create(URL + "/api/duck/create"))
@@ -62,7 +61,6 @@ public abstract class BaseTest extends TestNGCitrusSpringSupport {
             throw new RuntimeException("Не удалось создать утку с нужной четностью id", e);
         }
     }
-
     private long extractId(String body) {
         Matcher matcher = Pattern.compile("\"id\"\\s*:\\s*(\\d+)").matcher(body);
         if (matcher.find()) {

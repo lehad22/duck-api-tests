@@ -1,6 +1,8 @@
 package autotests.tests;
 
+import autotests.BaseTest;
 import autotests.clients.DuckActionsClient;
+import autotests.payloads.DuckCreateRequest;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
@@ -12,8 +14,14 @@ public class DuckDeleteTest extends DuckActionsClient {
     @Test(description = "Проверка удаления утки")
     @CitrusTest
     public void shouldDeleteDuck(@Optional @CitrusResource TestCaseRunner runner) {
-        long duckId = createDuckAndReturnId("yellow", 0.05, "rubber", "quack", "ACTIVE");
+        DuckCreateRequest duck = new DuckCreateRequest()
+                .color("yellow")
+                .height(0.05)
+                .material("rubber")
+                .sound("quack")
+                .wingsState("ACTIVE");
+        long duckId = createDuckAndReturnId(duck);
         deleteDuck(runner, String.valueOf(duckId));
-        validateMessageResponse(runner, HttpStatus.OK, "Duck is deleted");
+        validateResponse(runner, HttpStatus.OK, "{ \"message\": \"Duck is deleted\" }");
     }
 }
