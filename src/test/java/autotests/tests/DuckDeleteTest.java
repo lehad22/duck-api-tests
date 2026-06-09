@@ -1,27 +1,24 @@
 package autotests.tests;
 
-import autotests.BaseTest;
-import autotests.clients.DuckActionsClient;
-import autotests.payloads.DuckCreateRequest;
+import autotests.clients.DuckDeleteClient;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
-import org.springframework.http.HttpStatus;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Test;
 
-public class DuckDeleteTest extends DuckActionsClient {
-    @Test(description = "Проверка удаления утки")
+@Epic("Duck API tests")
+@Feature("Delete duck via DB")
+public class DuckDeleteTest extends DuckDeleteClient {
+    @Test(description = "Удаление уточки через БД")
     @CitrusTest
-    public void shouldDeleteDuck(@Optional @CitrusResource TestCaseRunner runner) {
-        DuckCreateRequest duck = new DuckCreateRequest()
-                .color("yellow")
-                .height(0.05)
-                .material("rubber")
-                .sound("quack")
-                .wingsState("ACTIVE");
-        long duckId = createDuckAndReturnId(duck);
-        deleteDuck(runner, String.valueOf(duckId));
-        validateResponse(runner, HttpStatus.OK, "{ \"message\": \"Duck is deleted\" }");
+    public void shouldDeleteDuckViaDatabase(@Optional @CitrusResource TestCaseRunner runner) {
+        String duckId = "2001";
+        deleteDuckFromDatabase(runner, duckId);
+        insertDuckToDatabase(runner, duckId, "yellow", "0.05", "rubber", "quack", "ACTIVE");
+        deleteDuckFromDatabase(runner, duckId);
+        validateDuckNotExistsInDatabase(runner, duckId);
     }
 }

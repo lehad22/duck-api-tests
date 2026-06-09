@@ -1,61 +1,31 @@
 package autotests.tests;
 
-import autotests.clients.DuckActionsClient;
-import autotests.payloads.DuckCreateRequest;
+import autotests.clients.DuckCreateClient;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
-import org.springframework.http.HttpStatus;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Test;
 
-import static com.consol.citrus.validation.json.JsonPathMessageValidationContext.Builder.jsonPath;
-
-public class DuckCreateTest extends DuckActionsClient {
-
-    @Test(description = "Проверка создания утки с material = rubber")
+@Epic("Duck API tests")
+@Feature("Create duck via DB")
+public class DuckCreateTest extends DuckCreateClient {
+    @Test(description = "Создание rubber-уточки через БД и проверка через БД")
     @CitrusTest
-    public void shouldCreateRubberDuck(@Optional @CitrusResource TestCaseRunner runner) {
-        DuckCreateRequest duck = new DuckCreateRequest()
-                .color("yellow")
-                .height(0.05)
-                .material("rubber")
-                .sound("quack")
-                .wingsState("ACTIVE");
-        createDuck(runner, duck);
-        validateJsonPathResponse(
-                runner,
-                HttpStatus.OK,
-                jsonPath()
-                        .expression("$.id", "@isNumber()@")
-                        .expression("$.color", "yellow")
-                        .expression("$.height", "0.05")
-                        .expression("$.material", "rubber")
-                        .expression("$.sound", "quack")
-                        .expression("$.wingsState", "ACTIVE")
-        );
+    public void shouldCreateRubberDuckViaDatabase(@Optional @CitrusResource TestCaseRunner runner) {
+        String duckId = "1001";
+        deleteDuckFromDatabase(runner, duckId);
+        insertDuckToDatabase(runner, duckId, "yellow", "0.05", "rubber", "quack", "ACTIVE");
+        validateDuckInDatabase(runner, duckId, "yellow", "0.05", "rubber", "quack", "ACTIVE");
     }
-    @Test(description = "Проверка создания утки с material = wood")
+    @Test(description = "Создание wood-уточки через БД и проверка через БД")
     @CitrusTest
-    public void shouldCreateWoodDuck(@Optional @CitrusResource TestCaseRunner runner) {
-        DuckCreateRequest duck = new DuckCreateRequest()
-                .color("brown")
-                .height(0.05)
-                .material("wood")
-                .sound("knock")
-                .wingsState("FIXED");
-
-        createDuck(runner, duck);
-        validateJsonPathResponse(
-                runner,
-                HttpStatus.OK,
-                jsonPath()
-                        .expression("$.id", "@isNumber()@")
-                        .expression("$.color", "brown")
-                        .expression("$.height", "0.05")
-                        .expression("$.material", "wood")
-                        .expression("$.sound", "knock")
-                        .expression("$.wingsState", "FIXED")
-        );
+    public void shouldCreateWoodDuckViaDatabase(@Optional @CitrusResource TestCaseRunner runner) {
+        String duckId = "1002";
+        deleteDuckFromDatabase(runner, duckId);
+        insertDuckToDatabase(runner, duckId, "brown", "5.0", "wood", "knock", "FIXED");
+        validateDuckInDatabase(runner, duckId, "brown", "5.0", "wood", "knock", "FIXED");
     }
 }

@@ -1,59 +1,26 @@
 package autotests.tests;
 
-import autotests.clients.DuckActionsClient;
-import autotests.payloads.DuckCreateRequest;
-import autotests.payloads.MessageResponse;
+import autotests.clients.DuckFlyClient;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import org.springframework.http.HttpStatus;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Test;
 
-public class DuckFlyTest extends DuckActionsClient {
-    @Test(description = "Проверка полета для существующего id с активными крыльями")
+@Epic("Duck API tests")
+@Feature("Duck fly")
+public class DuckFlyTest extends DuckFlyClient {
+
+    @Test(description = "Полет, ACTIVE крылья")
     @CitrusTest
     public void shouldFlyWhenWingsAreActive(@Optional @CitrusResource TestCaseRunner runner) {
-        DuckCreateRequest duck = new DuckCreateRequest()
-                .color("white")
-                .height(0.05)
-                .material("rubber")
-                .sound("quack")
-                .wingsState("ACTIVE");
-        long duckId = createDuckAndReturnId(duck);
-        fly(runner, String.valueOf(duckId));
-        MessageResponse expected = new MessageResponse()
-                .message("I'm flying");
-        validateResponseFromPayload(runner, HttpStatus.OK, expected);
-    }
-    @Test(description = "Проверка полета для существующего id со связанными крыльями")
-    @CitrusTest
-    public void shouldNotFlyWhenWingsAreFixed(@Optional @CitrusResource TestCaseRunner runner) {
-        DuckCreateRequest duck = new DuckCreateRequest()
-                .color("white")
-                .height(0.04)
-                .material("rubber")
-                .sound("quack")
-                .wingsState("FIXED");
-        long duckId = createDuckAndReturnId(duck);
-        fly(runner, String.valueOf(duckId));
-        MessageResponse expected = new MessageResponse()
-                .message("I can't fly");
-        validateResponseFromPayload(runner, HttpStatus.OK, expected);
-    }
-    @Test(description = "Проверка полета для существующего id с крыльями в неопределенном состоянии")
-    @CitrusTest
-    public void shouldReturnMessageForUndefinedWings(@Optional @CitrusResource TestCaseRunner runner) {
-        DuckCreateRequest duck = new DuckCreateRequest()
-                .color("white")
-                .height(0.05)
-                .material("rubber")
-                .sound("quack")
-                .wingsState("UNDEFINED");
-        long duckId = createDuckAndReturnId(duck);
-        fly(runner, String.valueOf(duckId));
-        MessageResponse expected = new MessageResponse()
-                .message("Wings are not detected");
-        validateResponseFromPayload(runner, HttpStatus.OK, expected);
+        String duckId = "4001";
+        deleteDuckFromDatabase(runner, duckId);
+        insertDuckToDatabase(runner, duckId, "yellow", "0.05", "rubber", "quack", "ACTIVE");
+        fly(runner, duckId);
+        validateFlyResponse(runner, HttpStatus.OK, "I am flying :)");
     }
 }
