@@ -10,9 +10,7 @@ import org.springframework.jdbc.datasource.SingleConnectionDataSource;
 public class EndpointConfig {
     @Bean
     public HttpClient duckService() {
-        return new HttpClientBuilder()
-                .requestUrl("http://localhost:2222")
-                .build();
+        return new HttpClientBuilder().requestUrl("http://localhost:2222").build();
     }
     @Bean("testDb")
     public SingleConnectionDataSource db() {

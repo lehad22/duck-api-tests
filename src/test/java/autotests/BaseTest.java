@@ -1,35 +1,31 @@
-package autotests.clients;
+package autotests;
 
-import autotests.EndpointConfig;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.http.client.HttpClient;
 import com.consol.citrus.message.MessageType;
 import com.consol.citrus.testng.spring.TestNGCitrusSpringSupport;
-import io.qameta.allure.Step;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.context.ContextConfiguration;
 import static com.consol.citrus.http.actions.HttpActionBuilder.http;
-import static com.consol.citrus.validation.json.JsonPathMessageValidationContext.Builder.jsonPath;
 
 @ContextConfiguration(classes = {EndpointConfig.class})
-public class DuckSwimClient extends TestNGCitrusSpringSupport {
+public class BaseTest extends TestNGCitrusSpringSupport {
 
     @Autowired
     protected HttpClient duckService;
-    @Step("Вызываем swim для id = {id}")
-    protected void swim(TestCaseRunner runner, String id) {
+    protected void sendGetRequest(TestCaseRunner runner, String path, String queryName, String queryValue) {
         runner.$(
                 http()
                         .client(duckService)
                         .send()
-                        .get("/api/duck/action/swim")
-                        .queryParam("id", id)
+                        .get(path)
+                        .queryParam(queryName, queryValue)
         );
     }
 
-    @Step("Проверяем ответ swim")
-    protected void validateSwimResponse(TestCaseRunner runner, HttpStatus status, String message) {
+    protected void validateResponse(TestCaseRunner runner, HttpStatus status, String responsePath) {
         runner.$(
                 http()
                         .client(duckService)
@@ -37,7 +33,7 @@ public class DuckSwimClient extends TestNGCitrusSpringSupport {
                         .response(status)
                         .message()
                         .type(MessageType.JSON)
-                        .validate(jsonPath().expression("$.message", message))
+                        .body(new ClassPathResource(responsePath))
         );
     }
 }

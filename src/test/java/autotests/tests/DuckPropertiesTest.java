@@ -1,26 +1,31 @@
 package autotests.tests;
 
-import autotests.clients.DuckPropertiesClient;
+import autotests.clients.DuckClient;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
-import io.qameta.allure.Epic;
-import io.qameta.allure.Feature;
-import org.springframework.http.HttpStatus;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Test;
 
-@Epic("Duck API tests")
-@Feature("Duck properties")
-public class DuckPropertiesTest extends DuckPropertiesClient {
+public class DuckPropertiesTest extends DuckClient {
 
-    @Test(description = "Свойства rubber-уточки, созданной в БД")
+    @DataProvider(name = "duckList")
+    public Object[][] duckProvider() {
+        return new Object[][]{
+                {"1001", "yellow", "0.05", "rubber", "quack", "ACTIVE", "getDuckPropertiesTest/duck1.json", null},
+                {"1002", "green", "1.0", "plastic", "meow", "FIXED", "getDuckPropertiesTest/duck2.json", null},
+                {"1003", "black", "2.5", "metal", "honk", "UNDEFINED", "getDuckPropertiesTest/duck3.json", null},
+                {"1004", "white", "0.3", "wood", "knock", "ACTIVE", "getDuckPropertiesTest/duck4.json", null},
+                {"1005", "blue", "10.0", "steel", "buzz", "FIXED", "getDuckPropertiesTest/duck5.json", null}
+        };
+    }
+    @Test(dataProvider = "duckList")
     @CitrusTest
-    public void shouldReturnPropertiesForOddRubberDuck(@Optional @CitrusResource TestCaseRunner runner) {
-        String duckId = "5001";
-        deleteDuckFromDatabase(runner, duckId);
-        insertDuckToDatabase(runner, duckId, "yellow", "5.0", "rubber", "quack", "FIXED");
-        getProperties(runner, duckId);
-        validatePropertiesResponse(runner, HttpStatus.OK, "yellow", "500.0", "rubber", "quack", "FIXED");
+    public void successfulDuckProperties(String id, String color, String height, String material, String sound, String wingsState, String response, @Optional @CitrusResource TestCaseRunner runner) {
+        deleteDuckFromDatabase(runner, id);
+        insertDuckToDatabase(runner, id, color, height, material, sound, wingsState);
+        duckProperties(runner, id);
+        validateDuckProperties(runner, response);
     }
 }
